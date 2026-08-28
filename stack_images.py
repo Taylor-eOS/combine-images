@@ -4,11 +4,11 @@ import sys
 from PIL import Image
 
 def get_image_files(folder):
-    files=[f for f in os.listdir(folder) if f.lower().endswith('.png')]
+    files=[f for f in os.listdir(folder) if f.lower().endswith(('.png','.jpg','.jpeg'))]
     if not files:
-        sys.exit('no png files found in {}'.format(folder))
-    num_pat=re.compile(r'^(\d+)\.png$',re.IGNORECASE)
-    scr_pat=re.compile(r'^Screenshot_(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})\.png$')
+        sys.exit('no image files found in {}'.format(folder))
+    num_pat=re.compile(r'^(\d+)\.(png|jpe?g)$',re.IGNORECASE)
+    scr_pat=re.compile(r'^Screenshot_(\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2})\.(png|jpe?g)$',re.IGNORECASE)
     num_files=[]; scr_files=[]
     for f in files:
         if num_pat.match(f):
@@ -28,7 +28,7 @@ def get_image_files(folder):
         chosen=scr_files
         sort_key=lambda f:scr_pat.match(f).group(1)
     else:
-        sys.exit('no properly named png files found in {}'.format(folder))
+        sys.exit('no properly named image files found in {}'.format(folder))
     chosen.sort(key=sort_key)
     return [os.path.join(folder,f) for f in chosen]
 
@@ -57,4 +57,3 @@ if __name__ == '__main__':
     out_name = 'stacked.jpg'
     out_path = os.path.join(folder, out_name)
     stack_images(image_paths, out_path)
-
