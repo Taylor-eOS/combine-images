@@ -8,8 +8,8 @@ OUTPUT_NAME = 'stacked.jpg'
 EXTENSIONS = ('.png', '.jpg', '.jpeg')
 
 def ask_folder():
-    answer = input('Folder with images (Enter for current directory): ').strip()
-    folder = os.path.expanduser(answer) if answer else os.getcwd()
+    answer = input('Folder with images (Enter for the folder of this script): ').strip()
+    folder = os.path.expanduser(answer) if answer else os.path.dirname(os.path.abspath(__file__))
     if not os.path.isdir(folder):
         sys.exit('not a folder: {}'.format(folder))
     return folder
