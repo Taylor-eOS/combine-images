@@ -6,6 +6,7 @@ from PIL import Image
 
 OUTPUT_NAME = 'stacked.jpg'
 EXTENSIONS = ('.png', '.jpg', '.jpeg')
+JPEG_QUALITY = 100
 
 def ask_folder():
     answer = input('Folder with input images (script folder): ').strip()
@@ -55,7 +56,7 @@ def stack_images(image_paths, output_path):
         canvas = new_canvas
     bg = Image.new('RGB', canvas.size, (255, 255, 255))
     bg.paste(canvas, (0, 0), canvas)
-    bg.save(output_path, 'JPEG')
+    bg.save(output_path, 'JPEG', quality=JPEG_QUALITY, subsampling=0)
 
 if __name__ == '__main__':
     folder = ask_folder()
